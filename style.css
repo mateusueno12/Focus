@@ -15,52 +15,53 @@ body {
 .container {
     position: relative;
     width: 90%;
-    max-width: 800px;
-    height: 500px;
+    max-width: 900px;
+    height: 600px;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    border-radius: 12px;
-    cursor: crosshair;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
-.pizza-bg {
+.bridge-bg {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    /* Nome do arquivo que você forneceu */
+    /* Nova imagem da ponte */
     background-image: url('dave-hoefler-cls3zN5wte0-unsplash.jpg');
     background-size: cover;
     background-position: center;
     z-index: 1;
-    /* Começa focada */
+    /* Focada por padrão */
     filter: blur(0);
-    transition: filter 0.5s ease;
+    transition: filter 0.6s ease;
 }
 
 .focus-text {
     position: relative;
     z-index: 2;
     color: white;
-    font-size: 7rem;
+    font-size: clamp(4rem, 12vw, 9rem);
     font-family: 'Arial Black', sans-serif;
-    /* Começa desfocado */
-    filter: blur(15px);
-    transition: filter 0.5s ease;
+    letter-spacing: 5px;
+    /* Desfocada por padrão */
+    filter: blur(20px);
+    transition: filter 0.6s ease;
     user-select: none;
 }
 
-/* Lógica de interação */
+/* Interação com o Mouse */
 
-/* Quando o mouse entra no container, o fundo desfoca */
-.container:hover .pizza-bg {
-    filter: blur(10px);
+/* Desfoca a ponte ao passar o mouse no container */
+.container:hover .bridge-bg {
+    filter: blur(12px);
 }
 
-/* Quando o mouse entra no container, o texto foca */
+/* Foca o texto ao passar o mouse no container */
 .container:hover .focus-text {
     filter: blur(0);
 }
